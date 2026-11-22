@@ -101,7 +101,6 @@ These observations illustrate that DQN learning is not necessarily monotonic and
 
 ```text
 01_CartPole/
-├── CartPole_DQN.ipynb
 ├── figures/
 │   └── learning_curves.png
 ├── results/
@@ -115,6 +114,7 @@ These observations illustrate that DQN learning is not necessarily monotonic and
 │   ├── cartpole_seed1_episode_200.mp4
 │   ├── cartpole_seed1_episode_400.mp4
 │   └── cartpole_seed1_final.mp4
+├── CartPole_DQN.ipynb
 └── README.md
 ```
 
