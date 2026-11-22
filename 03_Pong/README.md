@@ -206,8 +206,6 @@ Additional training could potentially improve performance further.
 
 ```text
 03_Pong/
-├── Pong_DQN.ipynb
-├── README.md
 ├── figures/
 │   └── learning_curve.png
 ├── results/
@@ -216,6 +214,8 @@ Additional training could potentially improve performance further.
     ├── pong_200000.mp4
     ├── pong_500000.mp4
     └── pong_final.mp4
+├── Pong_DQN.ipynb
+├── README.md
 ```
 
 ### Files
