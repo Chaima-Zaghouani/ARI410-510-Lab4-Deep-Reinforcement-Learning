@@ -69,9 +69,9 @@ The DQN agent demonstrated substantial improvement over 800 training episodes.
 
 *At episode 0, the reported value represents the first episode's reward. Subsequent values are averages over the latest 50 episodes.*
 
-**Final average reward over the last 50 training episodes: 265.14.**
+The 50-episode moving-average reward increased steadily during the early stages of training and first reached the **200-point benchmark at episode 361**. The highest recorded moving-average reward was **275.48**, while the final average over the last 50 training episodes was **265.14**.
 
-This exceeds the 200-point benchmark and demonstrates clear improvement compared with the beginning of training.
+These results demonstrate that the agent learned an effective control policy and maintained strong performance toward the end of training. Although temporary reward fluctuations occurred, the overall learning trend was positive and the final average exceeded the 200-point benchmark.
 
 ### Learning Curve
 
