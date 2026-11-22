@@ -145,7 +145,6 @@ Further experiments could investigate the reproducibility of the results and eva
 
 ```text
 02_LunarLander/
-├── LunarLander_DQN.ipynb
 ├── figures/
 │   └── learning_curve.png
 ├── results/
@@ -156,6 +155,7 @@ Further experiments could investigate the reproducibility of the results and eva
 │   ├── lunarlander_seed0_episode_400.mp4
 │   ├── lunarlander_seed0_episode_600.mp4
 │   └── lunarlander_seed0_final.mp4
+├── LunarLander_DQN.ipynb
 └── README.md
 ```
 
