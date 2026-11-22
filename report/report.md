@@ -11,7 +11,7 @@ For this lab, I trained Deep Q-Network (DQN) agents on CartPole, Lunar Lander, a
 
 I trained the CartPole agent for 600 episodes with seed 0 and repeated the experiment with seed 1. Both runs used a learning rate of 0.001, discount factor of 0.99, replay capacity of 10,000, batch size of 32, and a target-network update every 500 steps. Epsilon decayed by a factor of 0.99 per episode, with a minimum of 0.1.
 
-![CartPole learning curves](cartpole_curve_from_screenshot.png)
+![CartPole learning curves](../01_CartPole/figures/learning_curves.png)
 
 *Figure 1. CartPole training curves for the two seeds.*
 
@@ -34,7 +34,8 @@ For Lunar Lander, I kept the main DQN idea but adjusted the training settings to
 
 I used a larger replay buffer and batch size to handle more varied experiences. I also reduced the learning rate and slowed epsilon decay. These were practical design choices; I did not run a separate ablation experiment to determine which change mattered most.
 
-![Lunar Lander learning curve](lunar_learning_curve.png)
+![Lunar Lander learning curve](../02_LunarLander/figures/learning_curve.png)
+
 
 *Figure 2. Lunar Lander reward and 50-episode moving average.*
 
@@ -44,7 +45,7 @@ At the start, the rewards were mostly negative. The 50-episode average first rea
 
 Pong was the most demanding part of the lab. Instead of receiving a small numerical state, the agent processed four stacked 84 × 84 grayscale frames using a convolutional DQN. I trained it for **1,000,000 steps** with a replay buffer of 100,000, batch size 32, learning rate 0.0001, and discount factor 0.99. Training began after 50,000 warm-up steps. The network was updated every four steps, the target network every 1,000 steps, and epsilon decreased from 1.0 to 0.01 over 150,000 steps. I saved checkpoints every 100,000 steps.
 
-![Pong learning curve](pong_learning_curve.png)
+![Pong learning curve](../03_Pong/figures/learning_curve.png)
 
 *Figure 3. Individual Pong scores, 20-game average, and random-agent baseline.*
 
