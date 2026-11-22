@@ -210,12 +210,12 @@ Additional training could potentially improve performance further.
 │   └── learning_curve.png
 ├── results/
 │   └── scores.csv
-└── videos/
-    ├── pong_200000.mp4
-    ├── pong_500000.mp4
-    └── pong_final.mp4
+├── videos/
+│   ├── pong_200000.mp4
+│   ├── pong_500000.mp4
+│   └── pong_final.mp4
 ├── Pong_DQN.ipynb
-├── README.md
+└── README.md
 ```
 
 ### Files
