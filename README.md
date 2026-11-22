@@ -129,25 +129,25 @@ Atari Pong requires the agent to learn useful visual features and control action
 ARI410-510-Lab4-Deep-Reinforcement-Learning/
 │
 ├── 01_CartPole/
-│   ├── CartPole_DQN.ipynb
-│   ├── README.md
 │   ├── figures/
 │   ├── results/
-│   └── videos/
+│   ├── videos/
+│   ├── CartPole_DQN.ipynb
+│   └── README.md
 │
 ├── 02_LunarLander/
-│   ├── LunarLander_DQN.ipynb
-│   ├── README.md
 │   ├── figures/
 │   ├── results/
-│   └── videos/
+│   ├── videos/
+│   ├── LunarLander_DQN.ipynb
+│   └── README.md
 │
 ├── 03_Pong/
-│   ├── Pong_DQN.ipynb
-│   ├── README.md
 │   ├── figures/
 │   ├── results/
-│   └── videos/
+│   ├── videos/
+│   ├── Pong_DQN.ipynb
+│   └── README.md
 │
 ├── report/
 │
