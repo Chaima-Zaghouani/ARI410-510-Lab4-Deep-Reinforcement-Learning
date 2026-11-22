@@ -124,7 +124,7 @@ Although the agent had not yet achieved consistently positive average scores, th
 
 The following figure shows individual game scores, the 20-game moving average, and the random-agent baseline over the 1,000,000 training steps.
 
-![Atari Pong DQN Learning Curve](figures/learning_curve.png)
+![03_Pong](figures/learning_curve.png)
 
 The learning curve illustrates the gradual improvement of the DQN agent.
 
