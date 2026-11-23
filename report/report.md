@@ -3,6 +3,11 @@
 **Chaima Zaghouani**  
 University of Michigan–Flint · Graduate Section · Fall 2026
 
+**GitHub Repository:**  
+https://github.com/Chaima-Zaghouani/ARI410-510-Lab4-Deep-Reinforcement-Learning
+
+The repository contains the Google Colab notebooks, training results, learning curves, and recorded gameplay videos for CartPole-v1, LunarLander-v3, and Atari Pong.
+
 ## 1. Introduction
 
 For this lab, I trained Deep Q-Network (DQN) agents on CartPole, Lunar Lander, and Atari Pong using Google Colab. I wanted to see how the same basic learning method behaves when the task changes from balancing a pole to landing a spacecraft and, finally, playing a game from screen images. I kept the training curves and gameplay recordings because a final score alone does not show how an agent learned.
@@ -17,7 +22,7 @@ I trained the CartPole agent for 600 episodes with seed 0 and repeated the exper
 
 Both agents improved, but they did not learn at the same pace. At episode 500, the average reward over the previous 50 episodes was 262.0 for seed 0 and 335.5 for seed 1. What stood out to me was that neither curve increased smoothly. Seed 0 reached a high-reward period and then dropped sharply; seed 1 also lost performance late in training. This is why I would not judge DQN from only one seed or from its best episode.
 
-I also saved initial and later gameplay videos for both seeds. The reward curves support the conclusion that balancing improved during training, although the precise movements in each video should be checked against the recordings before describing them in detail. The sudden drops could be related to changing replay samples, imperfect Q-value estimates, target-network updates, or continued exploration. The curves alone do not identify a single cause.
+I also compared the gameplay recordings at episodes 0, 200, 400, and the final evaluation for both seeds. At the beginning, neither agent could balance the pole for very long, especially seed 1, which lasted only 9 steps. As training progressed, the agents became better at adjusting the cart's position to keep the pole upright. By episode 400, seed 1 completed 500 steps, while seed 0 lasted 184 steps. Interestingly, the final recordings showed the opposite result: seed 0 maintained balance for the full 500 steps, while seed 1 lasted only 97 steps. This difference was particularly noticeable because seed 1 had previously performed very well. It helped me understand that DQN performance can fluctuate even after an agent has learned a useful policy. The temporary drops in the learning curves could be related to changes in replay samples, Q-value estimates, target-network updates, or continued exploration, although the recordings alone cannot establish the exact cause.
 
 ## 3. LunarLander-v3: Adapting the DQN
 
@@ -36,10 +41,11 @@ I used a larger replay buffer and batch size to handle more varied experiences. 
 
 ![Lunar Lander learning curve](../02_LunarLander/figures/learning_curve.png)
 
-
 *Figure 2. Lunar Lander reward and 50-episode moving average.*
 
-At the start, the rewards were mostly negative. The 50-episode average first reached 200 at episode 361, peaked at 275.48, and finished at **265.14**. I consider this a successful adaptation because the final average was well above the 200-point reference. There were still fluctuations, but the agent maintained strong performance toward the end. I recorded a final gameplay video; any detailed description of that particular landing should be checked against the video rather than inferred from the average reward.
+At the start, the rewards were mostly negative. The 50-episode average first reached 200 at episode 361, peaked at 275.48, and finished at **265.14**. I consider this a successful adaptation because the final average was well above the 200-point reference. There were still fluctuations, but the agent maintained strong performance toward the end.
+
+I also compared the gameplay recordings from episodes 0, 200, 400, 600, and the final evaluation. In the first recording, the lander descended quickly and reached the ground without much control. By episode 200, it was making more adjustments, but it spent a long time moving around the landing area instead of settling down. The behavior became more controlled in the later recordings. At episodes 400 and 600, the lander approached the landing zone more directly and came to rest near the flags. In the final video, it descended toward the center of the landing area and settled near the target. Comparing these recordings with the learning curve helped me see that the improvement was not only in the reward values, but also in how the agent controlled its descent and position.
 
 ## 4. Atari Pong: Learning from Images
 
@@ -57,9 +63,7 @@ For roughly the first 200,000 steps, the scores stayed near the random-agent bas
 | 500,000 steps | −18 |
 | Final, 1,000,000 steps | +6 |
 
-The checkpoint videos give another view of this progress. The 200,000-step agent lost 21–0, the 500,000-step agent managed to score some points, and the final recorded game ended at +6. I was especially interested in the difference between the **positive final video score** and the **negative final training average**. The +6 result is only one evaluation game; I would need several evaluation games to claim the agent wins reliably.
-
-The FFmpeg warning during video export concerned resizing the frame height for video compatibility. It did not stop the MP4 files from being saved.
+I also compared the gameplay recordings at 200,000, 500,000, and 1,000,000 training steps. At 200,000 steps, the agent struggled to follow and return the ball, losing the game 21–0. By 500,000 steps, its behavior had started to improve. It was able to return some shots and scored 3 points, although it still missed many returns and lost 21–3. The final recording showed a much stronger policy. The agent returned the ball more effectively and won the game 21–15, giving a final reward of +6. Comparing these videos helped me see how the agent gradually learned to play Pong rather than simply selecting ineffective actions. However, this positive result came from one evaluation game, while the final 20-game training average was still approximately −4. Therefore, I cannot conclude that the agent would consistently win without evaluating it over more games.
 
 ## 5. Comparing the Three Experiments
 
@@ -69,9 +73,11 @@ The FFmpeg warning during video export concerned resizing the frame height for v
 | Actions | 2 | 4 | 6 |
 | Network | Fully connected | Fully connected | Convolutional |
 | Training | 600 episodes × 2 seeds | 800 episodes | 1,000,000 steps |
-| Main observation | Seed-dependent drops | Strong final average | Slow but clear improvement |
+| Main observation | Seed-dependent drops | Strong final average | Gradual improvement; negative final training average |
 
 CartPole gave the clearest example of how two runs with the same settings can behave differently. Lunar Lander required changes to the training configuration, but it eventually reached a strong average reward. Pong needed much more interaction and computation before the agent began to outperform random play. Across all three tasks, I found moving averages more useful than individual scores, while the videos helped connect the numbers to actual gameplay.
+
+The main difference between the experiments was not just the number of actions, but also the information available to the agent. CartPole and Lunar Lander provided numerical observations, so fully connected networks were sufficient to process their states. Pong was different because the agent had to identify the ball and paddles from images and understand their movement over time. This required a convolutional network and frame stacking. I also noticed that the amount of training needed increased significantly. While CartPole and Lunar Lander showed improvement over hundreds of episodes, Pong required hundreds of thousands of steps before its performance began to move clearly above the random baseline.
 
 ## 6. Challenges and Work Log
 
@@ -82,13 +88,11 @@ CartPole gave the clearest example of how two runs with the same settings can be
 | Pong | Ran a long GPU training session, saved checkpoints to Google Drive, plotted the scores, and recorded three evaluation videos. |
 | Documentation | Organized the notebooks, figures, CSV files, and videos on GitHub and corrected relative image paths in the READMEs. |
 
-This is a summary of the work documented in my notebooks and repository, not a date-by-date diary. I should add actual dates or any additional failed attempts from my own notes if the submission requires them.
+One challenge I encountered was understanding why the CartPole agents sometimes performed worse after reaching high rewards. Comparing the two seeds helped me see that a good result at one point in training does not guarantee stable performance. For Lunar Lander, I wanted to make sure the final reward values were correct, so I checked the saved CSV rather than estimating them from the plot. During Pong, I also encountered an FFmpeg warning when saving the gameplay videos. The videos were still generated successfully, so I checked the output files before deciding whether the warning required any changes. Finally, when organizing my GitHub repository, some figures did not appear in the Markdown report. I corrected the relative image paths so the learning curves could be displayed properly.
 
 ## 7. Use of Generative AI
 
 I used ChatGPT to help me understand parts of the DQN workflow, interpret training curves, troubleshoot documentation and plotting issues, and edit the wording and organization of the report. I used the course starter code as the basis for the experiments and ran the training in Google Colab. The results reported here come from the recorded outputs, not from generated or simulated scores. I reviewed the explanations and remain responsible for the submitted work.
-
-*Before submission, I will check this statement against the disclosure format required by the course and add any other AI assistance I used.*
 
 ### AI Use by Phase
 
