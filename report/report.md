@@ -18,9 +18,9 @@ I trained the CartPole agent for 600 episodes with seed 0 and repeated the exper
 
 ![CartPole learning curves](../01_CartPole/figures/learning_curves.png)
 
-*Figure 1. CartPole training curves for the two seeds.*
+*Figure 1. CartPole 20-episode moving-average rewards for seeds 0 and 1.*
 
-Both agents improved, but they did not learn at the same pace. At episode 500, the average reward over the previous 50 episodes was 262.0 for seed 0 and 335.5 for seed 1. What stood out to me was that neither curve increased smoothly. Seed 0 reached a high-reward period and then dropped sharply; seed 1 also lost performance late in training. This is why I would not judge DQN from only one seed or from its best episode.
+Both agents improved, but they did not learn at the same pace. Figure 1 shows the 20-episode moving-average reward for both seeds. Separately, at episode 500, the average reward over the previous 50 episodes was 262.0 for seed 0 and 335.5 for seed 1. What stood out to me was that neither curve increased smoothly. Seed 0 reached a high-reward period and then dropped sharply; seed 1 also lost performance late in training. This is why I would not judge DQN from only one seed or from its best episode.
 
 I also compared the gameplay recordings at episodes 0, 200, 400, and the final evaluation for both seeds. At the beginning, neither agent could balance the pole for very long, especially seed 1, which lasted only 9 steps. As training progressed, the agents became better at adjusting the cart's position to keep the pole upright. By episode 400, seed 1 completed 500 steps, while seed 0 lasted 184 steps. Interestingly, the final recordings showed the opposite result: seed 0 maintained balance for the full 500 steps, while seed 1 lasted only 97 steps. This difference was particularly noticeable because seed 1 had previously performed very well. It helped me understand that DQN performance can fluctuate even after an agent has learned a useful policy. The temporary drops in the learning curves could be related to changes in replay samples, Q-value estimates, target-network updates, or continued exploration, although the recordings alone cannot establish the exact cause.
 
@@ -41,9 +41,9 @@ I used a larger replay buffer and batch size to handle more varied experiences. 
 
 ![Lunar Lander learning curve](../02_LunarLander/figures/learning_curve.png)
 
-*Figure 2. Lunar Lander reward and 50-episode moving average.*
+*Figure 2. LunarLander-v3 50-episode moving-average reward with zero-reward and 200-point benchmark reference lines.*
 
-At the start, the rewards were mostly negative. The 50-episode average first reached 200 at episode 361, peaked at 275.48, and finished at **265.14**. I consider this a successful adaptation because the final average was well above the 200-point reference. There were still fluctuations, but the agent maintained strong performance toward the end.
+At the start, the rewards were mostly negative. The 50-episode average first reached 200 at episode 361, peaked at 275.48, and finished at **265.14**. I consider this a successful adaptation because the final average was well above the 200-point reference. There were still fluctuations, but the agent maintained strong performance toward the end. Because I trained only one seed, these results do not establish reproducibility across different random seeds.
 
 I also compared the gameplay recordings from episodes 0, 200, 400, 600, and the final evaluation. In the first recording, the lander descended quickly and reached the ground without much control. By episode 200, it was making more adjustments, but it spent a long time moving around the landing area instead of settling down. The behavior became more controlled in the later recordings. At episodes 400 and 600, the lander approached the landing zone more directly and came to rest near the flags. In the final video, it descended toward the center of the landing area and settled near the target. Comparing these recordings with the learning curve helped me see that the improvement was not only in the reward values, but also in how the agent controlled its descent and position.
 
@@ -55,7 +55,9 @@ Pong was the most demanding part of the lab. Instead of receiving a small numeri
 
 *Figure 3. Individual Pong scores, 20-game average, and random-agent baseline.*
 
-For roughly the first 200,000 steps, the scores stayed near the random-agent baseline of about −20. Improvement appeared gradually and became clearer in the second half of training. Near the end, the 20-game average was around −4; the log reported **−3.6 at step 997,071**. The average was still negative, so I would describe the result as substantial improvement, not consistently winning performance.
+For roughly the first 200,000 steps, the scores stayed near the random-agent baseline, which had a mean score of −20.33 across three games. Improvement appeared gradually and became clearer in the second half of training. The final 20-game moving-average score was **−3.65 at step 997,071**, an improvement of approximately 16.68 points relative to the random-agent baseline. The highest individual training score was +17. The final training average was still negative, so I would describe the result as substantial improvement, not consistently winning performance.
+
+The three checkpoint evaluations used the same environment reset seed of 7 and greedy action selection without epsilon-greedy exploration.
 
 | Model checkpoint | Score in recorded game |
 |---|---:|
@@ -63,7 +65,7 @@ For roughly the first 200,000 steps, the scores stayed near the random-agent bas
 | 500,000 steps | −18 |
 | Final, 1,000,000 steps | +6 |
 
-I also compared the gameplay recordings at 200,000, 500,000, and 1,000,000 training steps. At 200,000 steps, the agent struggled to follow and return the ball, losing the game 21–0. By 500,000 steps, its behavior had started to improve. It was able to return some shots and scored 3 points, although it still missed many returns and lost 21–3. The final recording showed a much stronger policy. The agent returned the ball more effectively and won the game 21–15, giving a final reward of +6. Comparing these videos helped me see how the agent gradually learned to play Pong rather than simply selecting ineffective actions. However, this positive result came from one evaluation game, while the final 20-game training average was still approximately −4. Therefore, I cannot conclude that the agent would consistently win without evaluating it over more games.
+I also compared the gameplay recordings at 200,000, 500,000, and 1,000,000 training steps. At 200,000 steps, the agent struggled to follow and return the ball, losing the game 21–0. By 500,000 steps, its behavior had started to improve. It was able to return some shots and scored 3 points, although it still missed many returns and lost 21–3. The final recording showed a much stronger policy. The agent returned the ball more effectively and won the game 21–15, giving a final reward of +6. Comparing these videos helped me see how the agent gradually learned to play Pong rather than simply selecting ineffective actions. However, this positive result came from one evaluation game, while the final 20-game training average was still −3.65. Therefore, I cannot conclude that the agent would consistently win without evaluating it over more games.
 
 ## 5. Comparing the Three Experiments
 
@@ -105,4 +107,4 @@ I used ChatGPT to help me understand parts of the DQN workflow, interpret traini
 
 ## 8. Conclusion
 
-The biggest lesson from this lab was that DQN progress is easier to understand when I look at several kinds of evidence together. CartPole improved but showed large differences between seeds. Lunar Lander reached a final 50-episode average of 265.14. Pong progressed from approximately random performance to a much stronger agent after one million steps, although its final average was still below zero. The learning curves and checkpoint videos made those differences visible without treating one good game as proof of consistent performance.
+The biggest lesson from this lab was that DQN progress is easier to understand when I look at several kinds of evidence together. CartPole improved but showed large differences between seeds. Lunar Lander reached a final 50-episode average of 265.14. Pong progressed from approximately random performance to a much stronger agent after one million steps, with a final 20-game training average of −3.65 and a score of +6 in the final recorded evaluation game. The negative training average and the single positive evaluation score do not establish consistent winning performance. The learning curves and checkpoint videos made those differences visible without treating one good game as proof of consistent performance.
